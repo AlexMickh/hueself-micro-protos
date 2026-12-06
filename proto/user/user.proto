@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option go_package = "github.com/AlexMickh/hueself-micro-protos/gen/go/userpb";
+
+package user;
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc GetUserCreds(GetUserCredsRequest) returns (GetUserCredsResponse);
+}
+
+message CreateUserRequest {
+  string login = 1;
+  string email = 2;
+  string password = 3;
+}
+
+message CreateUserResponse { string id = 1; }
+
+message GetUserCredsRequest { string email = 1; }
+
+message GetUserCredsResponse {
+  string id = 1;
+  string email = 2;
+  string password = 3;
+}
